@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Me Valentine 💐</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  width: 340px;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.sticker {
+  width: 120px;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+h2 {
+  color: #ff4d6d;
+  margin: 15px 0;
+}
+
+.buttons {
+  position: relative;
+  height: 60px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  position: absolute;
+  right: 0;
+}
+
+#final {
+  display: none;
+}
+
+.hearts span {
+  position: fixed;
+  color: #ff4d6d;
+  font-size: 22px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="love.mp3"></audio>
+
+<div class="card" id="step1">
+  <img src="milk.png" class="sticker">
+  <h2>Love Me Valentine? 💐</h2>
+  <p>You make my heart smile 🥰</p>
+
+  <div class="buttons">
+    <button id="yes">YES 😍</button>
+    <button id="no">NO 😜</button>
+  </div>
+</div>
+
+<div class="card" id="final">
+  <img src="mocha.png" class="sticker">
+  <h2>I knew it 💖</h2>
+  <p>You are my Valentine forever 🥰💍</p>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const step1 = document.getElementById("step1");
+const final = document.getElementById("final");
+const music = document.getElementById("music");
+const hearts = document.getElementById("hearts");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 220 - 110;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = translate(${x}px, ${y}px);
+});
+
+yesBtn.addEventListener("click", () => {
+  step1.style.display = "none";
+  final.style.display = "block";
+  music.play();
+  heartRain();
+});
+
+function heartRain() {
+  for (let i = 0; i < 30; i++) {
+    const span = document.createElement("span");
+    span.innerHTML = "💖";
+    span.style.left = Math.random() * 100 + "vw";
+    span.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    hearts.appendChild(span);
+
+    setTimeout(() => span.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
